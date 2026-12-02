@@ -8,27 +8,35 @@
 
 ---
 
-## 🧠 In focus: BCI for a Bionic Hand (Master's Project)
+## 🧠 In focus: EEG → 3D hand pose for a bionic hand (Master's project)
 
-**Decoding 3D hand trajectories from EEG** to control a prosthesis — Master's in Neuroscience (PPGNeuro · UFSC), with the data collection protocol **approved by the UFSC Research Ethics Committee (CEP)**.
+**Decoding continuous 3D hand pose from EEG** — Master's in Neuroscience
+(PPGNeuro · UFSC). Motor execution provides the kinematic labels from multi-view
+cameras; motor imagery is the transfer target. The project is currently in the
+acquisition and validation phase.
 
 ➡️ **[Mestrado-Kinect-EEG-Trajectory](https://github.com/educapeta/Mestrado-Kinect-EEG-Trajectory)**
 
-What's in the repository:
+What is actually in place:
 
-- **Offline EEG acquisition** — g.Nautilus (32 channels, 500 Hz), ME/MI protocol with 6 conditions, markers with the exact EEG sample index and EEG↔motion synchronization via a shared monotonic clock
-- **Multimodal hand ground truth** — Kinect v2 (RGB + depth), stereo-calibrated auxiliary webcams (reprojection error < 1.5 px), and **two inertial gloves** (ESP32 + MPU6050) with versioned firmware
-- **SAND neural network** — sparse attention + convolutions: 2 s EEG window → 3D trajectory (30 × 3), with position/velocity targets and an anatomical regularizer
-- **Online system** — asynchronous inference with the predicted trajectory overlaid on video, plus a Kalman filter fusing decoded velocity with IMU acceleration
-- **~27 test suites** runnable without hardware, including end-to-end synthetic sessions
+- **Protocol 2.2-pose-4x4x4x2** — 14 s trials (ME 4 s + neutral 4 s pause + MI
+  4 s + 2 s post-MI), 4 classes (bottle/ball × left/right), 100 trials/session,
+  2 sessions per participant.
+- **Raw acquisition** — g.Nautilus 32-channel system (nominal 500 Hz), Kinect v2
+  RGB/depth, two auxiliary webcams at ~30 fps, and ESP32 + MPU6050 inertial units.
+  Events carry EEG sample indices and monotonic timestamps; sample-rate and clock
+  integrity are under investigation.
+- **Offline hand ground truth** — multi-view MediaPipe Hands + triangulation.
+  Stereo calibration RMS on the auxiliary pair is below 1.5 px; end-to-end
+  reprojection and geometric hand identity are still being validated.
+- **Target architecture** — E2T is the primary reference for EEG → trajectory and
+  ME → MI transfer; SAND inspires the full-trajectory and final-pose formulation.
+  Neither is implemented/validated in the current protocol yet.
+- **Preliminary baselines** — FBCSP+LDA left/right on the pilot was at chance after
+  correcting the effective sample rate. Negative results are recorded, not hidden.
+- **Legacy** — early SAND/Kalman/priming and online-overlay code exists, but it is
+  not part of the current validated pipeline.
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat&logo=pytorch&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat&logo=opencv&logoColor=white)
-![MediaPipe](https://img.shields.io/badge/MediaPipe-0097D7?style=flat&logo=google&logoColor=white)
-![Kinect v2](https://img.shields.io/badge/Kinect_v2-7B83EB?style=flat&logo=microsoft&logoColor=white)
-![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=flat&logo=espressif&logoColor=white)
-![g.tec](https://img.shields.io/badge/g.tec_g.Nautilus-00A3E0?style=flat)
 
 ---
 
